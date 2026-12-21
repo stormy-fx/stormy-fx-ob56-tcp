@@ -1,0 +1,17 @@
+﻿requests
+httpx
+google
+protobuf
+pycryptodome
+psutil
+PyJWT
+urllib3
+protobuf-decoder
+pytz
+aiohttp
+cfonts
+google-play-scraper
+h2
+python-dotenv
+cryptography
+
