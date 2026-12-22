@@ -1697,6 +1697,31 @@ async def check_ban_auto(uid):
 #  Online TCP Handler
 # ═══════════════════════════════════════════════════════════════════════════
 
+
+def _stop_all_spam():
+    global ban_running, evo_cycle_running, freeze_running, fast_spam_running, custom_spam_running, msg_spam_running, reject_spam_running
+    ban_running = False
+    evo_cycle_running = False
+    freeze_running = False
+    fast_spam_running = False
+    custom_spam_running = False
+    msg_spam_running = False
+    reject_spam_running = False
+    for _t in list(spm_tasks.values()):
+        try:
+            _t.cancel()
+        except Exception:
+            pass
+    spm_tasks.clear()
+    for _t in (ban_task, evo_cycle_task, reject_spam_task, fast_spam_task, custom_spam_task, msg_spam_task, freeze_task, mg_spam_task):
+        try:
+            if _t:
+                _t.cancel()
+        except Exception:
+            pass
+    ban_targets.clear()
+    print("[SPAM] sab spam band ho gaya")
+
 # ── STORMY FX: multi-bot squad bus (ek bot ko command mile to baaki bhi join karein) ──
 _BOTS_CMD_FILE = "bots_cmd.json"
 _last_squad_ts = 0
@@ -2090,6 +2115,7 @@ async def TcPChaT(ip, port, AutHToKen, key, iv, ready_event, region,
                                                 uid, chat_id, key, iv)
                     else:
                         bot_enabled = False
+                        _stop_all_spam()
                         await safe_send_message(XX, f"[B][C][{COL_RED}]Bot disabled",
                                                 uid, chat_id, key, iv)
 
@@ -2361,6 +2387,22 @@ async def TcPChaT(ip, port, AutHToKen, key, iv, ready_event, region,
                         )
 
                 # ────────── /ban /reject ──────────
+                elif inPuTMsG.strip() in ('/stopall', '/stop_all', '/spam_stop', '/spamstop'):
+                    if is_admin_uid(uid):
+                        _stop_all_spam()
+                        await safe_send_message(
+                            XX, f"[B][C][{COL_RED}]Sab spam BAND ho gaya",
+                            uid, chat_id, key, iv
+                        )
+
+                elif inPuTMsG.strip() == '/ban_stop':
+                    if is_admin_uid(uid):
+                        _stop_all_spam()
+                        await safe_send_message(
+                            XX, f"[B][C][{COL_RED}]Ban spam BAND ho gaya",
+                            uid, chat_id, key, iv
+                        )
+
                 elif inPuTMsG.strip().startswith('/ban'):
                     if is_admin_uid(uid):
                         parts = inPuTMsG.strip().split()
