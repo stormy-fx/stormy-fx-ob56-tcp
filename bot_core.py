@@ -127,7 +127,7 @@ msg_spam_task = None
 mg_spam_task = None
 reject_spam_running = False
 reject_spam_task = None
-emote_hijack = False
+emote_hijack = True
 bot_enabled = True
 
 BOT_UID_FOR_HI = None
