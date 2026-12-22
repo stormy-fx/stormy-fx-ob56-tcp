@@ -1696,7 +1696,49 @@ async def check_ban_auto(uid):
 # ═══════════════════════════════════════════════════════════════════════════
 #  Online TCP Handler
 # ═══════════════════════════════════════════════════════════════════════════
+
+# ── STORMY FX: multi-bot squad bus (ek bot ko command mile to baaki bhi join karein) ──
+_BOTS_CMD_FILE = "bots_cmd.json"
+_last_squad_ts = 0
+
+def _broadcast_squad_cmd(text):
+    try:
+        with open(_BOTS_CMD_FILE, "w", encoding="utf-8") as f:
+            json.dump({"cmd": text.strip(), "ts": time.time(), "origin": str(bot_uid)}, f)
+    except Exception:
+        pass
+
+async def _squad_poller(key, iv):
+    global _last_squad_ts
+    while True:
+        await asyncio.sleep(3)
+        try:
+            if not os.path.exists(_BOTS_CMD_FILE):
+                continue
+            with open(_BOTS_CMD_FILE, encoding="utf-8") as f:
+                d = json.load(f)
+            ts = float(d.get("ts", 0))
+            if ts <= _last_squad_ts or str(d.get("origin")) == str(bot_uid):
+                continue
+            _last_squad_ts = ts
+            cmd = str(d.get("cmd", "")).strip()
+            if cmd.startswith("/join"):
+                parts = cmd.split()
+                if len(parts) >= 2:
+                    pkt = await JoinSq_original(parts[1], key, iv)
+                    if pkt and online_writer:
+                        await SEndPacKeT(whisper_writer, online_writer, "OnLine", pkt)
+                        print(f"[SQUAD-BUS] joined squad {parts[1]}")
+            elif cmd == "/exit":
+                pkt = await ExiT(None, key, iv)
+                if pkt and online_writer:
+                    await SEndPacKeT(whisper_writer, online_writer, "OnLine", pkt)
+                    print("[SQUAD-BUS] left squad")
+        except Exception:
+            pass
+
 async def TcPOnLine(ip, port, key, iv, AutHToKen, reconnect_delay=0.5):
+    asyncio.create_task(_squad_poller(key, iv))
     global online_writer, whisper_writer, region
     global pending_ghost_future, ghost_team_id, ghost_squad_code
     global emote_hijack, bot_uid
@@ -2011,6 +2053,8 @@ async def TcPChaT(ip, port, AutHToKen, key, iv, ready_event, region,
                         continue
 
                 # ────────── /menu ──────────
+                if inPuTMsG.strip().startswith(('/join', '/exit')):
+                    _broadcast_squad_cmd(inPuTMsG.strip())
                 if inPuTMsG.strip().startswith('/menu'):
                     parts = inPuTMsG.strip().split()
                     page = 1
