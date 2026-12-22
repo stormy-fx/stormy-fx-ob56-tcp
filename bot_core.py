@@ -693,6 +693,15 @@ async def Room_Spam(Uid, Rm, Nm, K, V):
 # ═══════════════════════════════════════════════════════════════════════════
 #  MISC PACKETS
 # ═══════════════════════════════════════════════════════════════════════════
+
+def _sq_prefix():
+    r = str(region or "IND").upper()
+    if r == "IND":
+        return "0514"
+    if r == "BD":
+        return "0519"
+    return "0515"
+
 async def JoinSq_original(code, K, V):
     skinz = {
         1: 4,
@@ -711,7 +720,7 @@ async def JoinSq_original(code, K, V):
             13: "fr", 16: "7OR\u0019", 20: "\b\u0015", 27: "\bH\u0010\u0003"
         }
     }
-    return await GeneRaTePk((await CrEaTe_ProTo(skinz)).hex(), '0515', K, V)
+    return await GeneRaTePk((await CrEaTe_ProTo(skinz)).hex(), _sq_prefix(), K, V)
 
 
 async def STORMYFXAccepted(uid, code, K, V, region):
@@ -732,7 +741,7 @@ async def STORMYFXAccepted(uid, code, K, V, region):
             23: "a_1477547277882450725", 27: {1: 2, 2: 8}
         }
     }
-    return await GeneRaTePk((await CrEaTe_ProTo(fields)).hex(), '0515', K, V)
+    return await GeneRaTePk((await CrEaTe_ProTo(fields)).hex(), _sq_prefix(), K, V)
 
 
 async def accept_squad_invite(group_id, joiner_account_id, invitee_type, key, iv, region="bd"):
@@ -770,7 +779,7 @@ async def SPamSqForSpm(Uid, K, V):
         },
         10: "en", 13: {2: 1, 3: 1}
     }
-    return await GeneRaTePk((await CrEaTe_ProTo(fields)).hex(), '0515', K, V)
+    return await GeneRaTePk((await CrEaTe_ProTo(fields)).hex(), _sq_prefix(), K, V)
 
 
 async def GhostPakcet(player_id, nm, secret_code, key, iv):
@@ -785,7 +794,7 @@ async def GhostPakcet(player_id, nm, secret_code, key, iv):
             3: secret_code
         }
     }
-    return await GeneRaTePk((await CrEaTe_ProTo(fields)).hex(), '0515', key, iv)
+    return await GeneRaTePk((await CrEaTe_ProTo(fields)).hex(), _sq_prefix(), key, iv)
 
 
 async def xSKINZxLag(K, I):
