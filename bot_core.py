@@ -2054,6 +2054,12 @@ async def TcPChaT(ip, port, AutHToKen, key, iv, ready_event, region,
                         continue
 
                 # ────────── /menu ──────────
+                _parts = inPuTMsG.strip().split()
+                _need_arg = {'/info': '/info <uid>', '/check': '/check <uid>', '/add': '/add <uid>', '/remove': '/remove <uid>', '/join': '/join <code>', '/spm': '/spm <uid>', '/stp': '/stp <uid>', '/ban': '/ban <uid>', '/reject': '/reject <uid>', '/gh': '/gh <uid>'}
+                if _parts and _parts[0] in _need_arg and len(_parts) < 2:
+                    await safe_send_message(XX, f"[B][C][{COL_RED}]Usage: {_need_arg[_parts[0]]}", uid, chat_id, key, iv)
+                    continue
+
                 if inPuTMsG.strip().startswith(('/join', '/exit')):
                     _broadcast_squad_cmd(inPuTMsG.strip())
                 if inPuTMsG.strip().startswith('/menu'):
@@ -2337,7 +2343,7 @@ async def TcPChaT(ip, port, AutHToKen, key, iv, ready_event, region,
                     if is_admin_uid(uid):
                         parts = inPuTMsG.strip().split()
                         if len(parts) >= 2:
-                            uids = parts[1].split(',')
+                            uids = parts[1].split(',') if len(parts) >= 2 else [str(uid)]
                             evo_cycle_running = True
                             evo_cycle_task = asyncio.create_task(
                                 evo_gun_cycle(uids, EVO_IDS, key, iv, region)
