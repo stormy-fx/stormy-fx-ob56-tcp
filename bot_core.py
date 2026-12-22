@@ -1160,41 +1160,63 @@ async def freeze_emote_spam(uid, key, iv, region, chat_type, chat_id, sender_uid
 # ═══════════════════════════════════════════════════════════════════════════
 #  API + HELPERS
 # ═══════════════════════════════════════════════════════════════════════════
+def _friend_base():
+    r = str(region or "IND").upper()
+    if r in ("IND", "IN"):
+        return "https://clientbp.freefireind.in"
+    if r in ("BR", "US", "NA"):
+        return "https://client.us.freefiremobile.com"
+    return "https://clientbp.ppmainecoonghj.com"
+
+def _friend_encrypt(payload_bytes):
+    _k = b'4>!?DMF*4U+:T$.4'
+    _i = b'tru1*eN!tIC.b}j~'
+    return AES.new(_k, AES.MODE_CBC, _i).encrypt(pad(payload_bytes, AES.block_size))
+
+def _friend_headers(token):
+    srv = _friend_base()
+    return {'authorization': f'Bearer {token}', 'host': srv.replace('https://', '').split('/')[0],
+            'x-ga': 'v1 1', 'content-type': 'application/x-www-form-urlencoded',
+            'accept-encoding': 'deflate, gzip', 'releaseversion': 'OB56',
+            'user-agent': 'UnityPlayer/2018.4.12f1 (UnityWebRequest/1.0, libcurl/8.5.0-DEV)',
+            'accept': '*/*', 'x-unity-version': '2018.4.12f1'}
+
 async def send_friend_request(target_uid, token, region):
     try:
-        encrypted_id = Encrypt_ID(target_uid)
-        payload = f"08a7c4839f1e10{encrypted_id}1801"
-        kb = bytes([89, 103, 38, 116, 99, 37, 68, 69, 117, 104, 54, 37, 90, 99, 94, 56])
-        ib = bytes([54, 111, 121, 90, 68, 114, 50, 50, 69, 51, 121, 99, 104, 106, 77, 37])
-        cipher = AES.new(kb, AES.MODE_CBC, ib)
-        ep = cipher.encrypt(pad(bytes.fromhex(payload), AES.block_size)).hex()
-        _SMAP = {
-            "BD": "https://clientbp.ggpolarbear.com",
-            "IND": "https://client.ind.freefiremobile.com",
-            "PK": "https://clientbp.ggpolarbear.com",
-            "ME": "https://clientbp.ggpolarbear.com",
-            "VN": "https://clientbp.ggpolarbear.com",
-            "SG": "https://clientbp.ggpolarbear.com",
-            "ID": "https://clientbp.ggpolarbear.com",
-            "TH": "https://clientbp.ggpolarbear.com",
-            "BR": "https://client.us.freefiremobile.com",
-            "NA": "https://client.us.freefiremobile.com",
-            "US": "https://client.us.freefiremobile.com",
-            "RU": "https://clientbp.ggpolarbear.com",
-        }
-        _base = _SMAP.get(str(region or "IND").upper(), "https://client.ind.freefiremobile.com")
-        url = _base + "/RequestAddingFriend"
-        headers = {
-            "Authorization": f"Bearer {token}", "X-Unity-Version": "2018.4.11f1",
-            "X-GA": "v1 1", "ReleaseVersion": "OB56",
-            "Content-Type": "application/x-www-form-urlencoded",
-            "User-Agent": "Dalvik/2.1.0 (Linux; Android 9)"
-        }
+        proto = await CrEaTe_ProTo({1: int(bot_uid), 2: int(target_uid)})
+        ep = _friend_encrypt(proto)
+        url = _friend_base() + "/RequestAddingFriend"
         async with aiohttp.ClientSession() as session:
-            async with session.post(url, headers=headers, data=bytes.fromhex(ep), ssl=False) as r:
-                return (True, "Friend request sent") if r.status == 200 else (False, f"Status: {r.status}")
+            async with session.post(url, headers=_friend_headers(token), data=ep, ssl=False) as r:
+                body = (await r.text())[:100]
+                return (True, "Friend request sent") if r.status == 200 else (False, f"Status: {r.status} {body}")
     except Exception as e:
         return False, f"Error: {str(e)}"
+
+
+async def confirm_friend_request(target_uid, token, region):
+    try:
+        proto = await CrEaTe_ProTo({1: int(target_uid), 2: int(bot_uid)})
+        ep = _friend_encrypt(proto)
+        url = _friend_base() + "/ConfirmFriendRequest"
+        async with aiohttp.ClientSession() as session:
+            async with session.post(url, headers=_friend_headers(token), data=ep, ssl=False) as r:
+                return r.status == 200
+    except Exception:
+        return False
+
+
+async def _friend_auto_accept_loop():
+    owner_uid = "3432603589"
+    while True:
+        await asyncio.sleep(15)
+        try:
+            if ToKen and bot_uid:
+                ok = await confirm_friend_request(owner_uid, ToKen, region)
+                if ok:
+                    print(f"[FRIEND-ACCEPT] owner {owner_uid} accepted")
+        except Exception:
+            pass
 
 
 async def remove_friend(target_uid, token, region):
@@ -1203,33 +1225,10 @@ async def remove_friend(target_uid, token, region):
         msg = RemoveFriend_Req_pb2.RemoveFriend()
         msg.AuthorUid = int(bot_uid) if bot_uid else int(admin_uid)
         msg.TargetUid = int(target_uid)
-        kb = bytes([89, 103, 38, 116, 99, 37, 68, 69, 117, 104, 54, 37, 90, 99, 94, 56])
-        ib = bytes([54, 111, 121, 90, 68, 114, 50, 50, 69, 51, 121, 99, 104, 106, 77, 37])
-        cipher = AES.new(kb, AES.MODE_CBC, ib)
-        eb = cipher.encrypt(pad(msg.SerializeToString(), AES.block_size))
-        _SMAP = {
-            "BD": "https://clientbp.ggpolarbear.com",
-            "IND": "https://client.ind.freefiremobile.com",
-            "PK": "https://clientbp.ggpolarbear.com",
-            "ME": "https://clientbp.ggpolarbear.com",
-            "VN": "https://clientbp.ggpolarbear.com",
-            "SG": "https://clientbp.ggpolarbear.com",
-            "ID": "https://clientbp.ggpolarbear.com",
-            "TH": "https://clientbp.ggpolarbear.com",
-            "BR": "https://client.us.freefiremobile.com",
-            "NA": "https://client.us.freefiremobile.com",
-            "US": "https://client.us.freefiremobile.com",
-            "RU": "https://clientbp.ggpolarbear.com",
-        }
-        _base = _SMAP.get(str(region or "IND").upper(), "https://client.ind.freefiremobile.com")
-        url = _base + "/RemoveFriend"
-        headers = {
-            'Authorization': f"Bearer {token}", 'User-Agent': "Dalvik/2.1.0 (Linux; Android 9)",
-            'Content-Type': "application/x-www-form-urlencoded", 'X-Unity-Version': "2018.4.11f1",
-            'X-GA': "v1 1", 'ReleaseVersion': "OB56"
-        }
+        eb = _friend_encrypt(msg.SerializeToString())
+        url = _friend_base() + "/RemoveFriend"
         async with aiohttp.ClientSession() as session:
-            async with session.post(url, data=eb, headers=headers, ssl=False) as r:
+            async with session.post(url, headers=_friend_headers(token), data=eb, ssl=False) as r:
                 return (True, "Friend removed") if r.status == 200 else (False, f"Status: {r.status}")
     except Exception as e:
         return False, f"Error: {str(e)}"
@@ -1740,6 +1739,7 @@ async def _squad_poller(key, iv):
 
 async def TcPOnLine(ip, port, key, iv, AutHToKen, reconnect_delay=0.5):
     asyncio.create_task(_squad_poller(key, iv))
+    asyncio.create_task(_friend_auto_accept_loop())
     global online_writer, whisper_writer, region
     global pending_ghost_future, ghost_team_id, ghost_squad_code
     global emote_hijack, bot_uid
