@@ -2445,6 +2445,38 @@ async def TcPChaT(ip, port, AutHToKen, key, iv, ready_event, region,
                             )
 
                 # ────────── /ai ──────────
+                elif inPuTMsG.strip() == '/myuid':
+                    await safe_send_message(
+                        XX, f"[B][C][{COL_CYAN}]Tumhara UID: [{COL_GOLD}]{uid}",
+                        uid, chat_id, key, iv
+                    )
+
+                elif inPuTMsG.strip() == '/ping':
+                    await safe_send_message(
+                        XX, f"[B][C][{COL_GREEN}]Pong! STORMY FX bot online hai",
+                        uid, chat_id, key, iv
+                    )
+
+                elif inPuTMsG.strip() == '/bots':
+                    await safe_send_message(
+                        XX,
+                        f"[B][C][{COL_GOLD}]STORMY FX BOTS\n"
+                        f"[C][{COL_WHITE}]1. STORM_089714 — 19507668147\n"
+                        f"[C][{COL_WHITE}]2. STORM_466728 — 19507694166\n"
+                        f"[C][{COL_WHITE}]3. STORM_419099 — 19507693878",
+                        uid, chat_id, key, iv
+                    )
+
+                elif inPuTMsG.strip() == '/about':
+                    await safe_send_message(
+                        XX,
+                        f"[B][C][{COL_GOLD}]STORMY FX\n"
+                        f"[C][{COL_WHITE}]OB56 TCP Bot — 24x7 Online\n"
+                        f"[C][{COL_WHITE}]Owner : {OWNER}\n"
+                        f"[C][{COL_CYAN}]/help — sab commands",
+                        uid, chat_id, key, iv
+                    )
+
                 elif inPuTMsG.strip().startswith('/ai '):
                     parts = inPuTMsG.strip().split(maxsplit=1)
                     if len(parts) >= 2:
