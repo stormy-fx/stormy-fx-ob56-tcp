@@ -962,11 +962,15 @@ async def convert_kyro_to_your_system(target_uid, chat_id, key, iv, nickname=Non
 #  LOOPS
 # ═══════════════════════════════════════════════════════════════════════════
 async def spm_loop(uid, key, iv, interval=0.5):
+    _n = 0
     while True:
         try:
             if online_writer is not None:
                 packet = await SPamSqForSpm(uid, key, iv)
                 await SEndPacKeT(whisper_writer, online_writer, 'OnLine', packet)
+                _n += 1
+                if _n == 1 or _n % 20 == 0:
+                    print(f"[SPM] sent x{_n} to {uid}")
             else:
                 await asyncio.sleep(1)
         except asyncio.CancelledError:
@@ -1740,6 +1744,20 @@ async def _squad_poller(key, iv):
                 if pkt and online_writer:
                     await SEndPacKeT(whisper_writer, online_writer, "OnLine", pkt)
                     print("[SQUAD-BUS] left squad")
+            elif cmd.startswith("/spm"):
+                _p = cmd.split()
+                if len(_p) >= 2:
+                    _tgt = _p[1]
+                    if _tgt not in spm_tasks or spm_tasks[_tgt].done():
+                        spm_tasks[_tgt] = asyncio.create_task(spm_loop(_tgt, key, iv))
+                    print(f"[SPM-BUS] started for {_tgt}")
+            elif cmd.startswith("/stp"):
+                _p = cmd.split()
+                if len(_p) >= 2:
+                    _tgt = _p[1]
+                    if _tgt in spm_tasks:
+                        spm_tasks[_tgt].cancel()
+                    print(f"[SPM-BUS] stopped for {_tgt}")
         except Exception:
             pass
 
@@ -2070,7 +2088,7 @@ async def TcPChaT(ip, port, AutHToKen, key, iv, ready_event, region,
                     await safe_send_message(XX, f"[B][C][{COL_RED}]Usage: {_need_arg[_parts[0]]}", uid, chat_id, key, iv)
                     continue
 
-                if inPuTMsG.strip().startswith(('/join', '/exit')):
+                if inPuTMsG.strip().startswith(('/join', '/exit', '/spm', '/stp')):
                     _broadcast_squad_cmd(inPuTMsG.strip())
                 if inPuTMsG.strip().startswith('/menu'):
                     parts = inPuTMsG.strip().split()
@@ -2433,6 +2451,7 @@ async def TcPChaT(ip, port, AutHToKen, key, iv, ready_event, region,
                             tgt = parts[1]
                             spam_targets.add(tgt)
                             save_spam_targets()
+                            print(f"[SPM-CMD] from {uid} target={tgt}")
                             if tgt not in spm_tasks or spm_tasks[tgt].done():
                                 spm_tasks[tgt] = asyncio.create_task(spm_loop(tgt, key, iv))
                             await safe_send_message(
