@@ -1167,22 +1167,22 @@ async def send_friend_request(target_uid, token, region):
         ib = bytes([54, 111, 121, 90, 68, 114, 50, 50, 69, 51, 121, 99, 104, 106, 77, 37])
         cipher = AES.new(kb, AES.MODE_CBC, ib)
         ep = cipher.encrypt(pad(bytes.fromhex(payload), AES.block_size)).hex()
-            _SMAP = {
-        "BD": "https://clientbp.ggpolarbear.com",
-        "IND": "https://client.ind.freefiremobile.com",
-        "PK": "https://clientbp.ggpolarbear.com",
-        "ME": "https://clientbp.ggpolarbear.com",
-        "VN": "https://clientbp.ggpolarbear.com",
-        "SG": "https://clientbp.ggpolarbear.com",
-        "ID": "https://clientbp.ggpolarbear.com",
-        "TH": "https://clientbp.ggpolarbear.com",
-        "BR": "https://client.us.freefiremobile.com",
-        "NA": "https://client.us.freefiremobile.com",
-        "US": "https://client.us.freefiremobile.com",
-        "RU": "https://clientbp.ggpolarbear.com",
-    }
-    _base = _SMAP.get(str(region or "IND").upper(), "https://client.ind.freefiremobile.com")
-    url = _base + "/RequestAddingFriend"
+        _SMAP = {
+            "BD": "https://clientbp.ggpolarbear.com",
+            "IND": "https://client.ind.freefiremobile.com",
+            "PK": "https://clientbp.ggpolarbear.com",
+            "ME": "https://clientbp.ggpolarbear.com",
+            "VN": "https://clientbp.ggpolarbear.com",
+            "SG": "https://clientbp.ggpolarbear.com",
+            "ID": "https://clientbp.ggpolarbear.com",
+            "TH": "https://clientbp.ggpolarbear.com",
+            "BR": "https://client.us.freefiremobile.com",
+            "NA": "https://client.us.freefiremobile.com",
+            "US": "https://client.us.freefiremobile.com",
+            "RU": "https://clientbp.ggpolarbear.com",
+        }
+        _base = _SMAP.get(str(region or "IND").upper(), "https://client.ind.freefiremobile.com")
+        url = _base + "/RequestAddingFriend"
         headers = {
             "Authorization": f"Bearer {token}", "X-Unity-Version": "2018.4.11f1",
             "X-GA": "v1 1", "ReleaseVersion": "OB56",
@@ -1206,22 +1206,22 @@ async def remove_friend(target_uid, token, region):
         ib = bytes([54, 111, 121, 90, 68, 114, 50, 50, 69, 51, 121, 99, 104, 106, 77, 37])
         cipher = AES.new(kb, AES.MODE_CBC, ib)
         eb = cipher.encrypt(pad(msg.SerializeToString(), AES.block_size))
-            _SMAP = {
-        "BD": "https://clientbp.ggpolarbear.com",
-        "IND": "https://client.ind.freefiremobile.com",
-        "PK": "https://clientbp.ggpolarbear.com",
-        "ME": "https://clientbp.ggpolarbear.com",
-        "VN": "https://clientbp.ggpolarbear.com",
-        "SG": "https://clientbp.ggpolarbear.com",
-        "ID": "https://clientbp.ggpolarbear.com",
-        "TH": "https://clientbp.ggpolarbear.com",
-        "BR": "https://client.us.freefiremobile.com",
-        "NA": "https://client.us.freefiremobile.com",
-        "US": "https://client.us.freefiremobile.com",
-        "RU": "https://clientbp.ggpolarbear.com",
-    }
-    _base = _SMAP.get(str(region or "IND").upper(), "https://client.ind.freefiremobile.com")
-    url = _base + "/RemoveFriend"
+        _SMAP = {
+            "BD": "https://clientbp.ggpolarbear.com",
+            "IND": "https://client.ind.freefiremobile.com",
+            "PK": "https://clientbp.ggpolarbear.com",
+            "ME": "https://clientbp.ggpolarbear.com",
+            "VN": "https://clientbp.ggpolarbear.com",
+            "SG": "https://clientbp.ggpolarbear.com",
+            "ID": "https://clientbp.ggpolarbear.com",
+            "TH": "https://clientbp.ggpolarbear.com",
+            "BR": "https://client.us.freefiremobile.com",
+            "NA": "https://client.us.freefiremobile.com",
+            "US": "https://client.us.freefiremobile.com",
+            "RU": "https://clientbp.ggpolarbear.com",
+        }
+        _base = _SMAP.get(str(region or "IND").upper(), "https://client.ind.freefiremobile.com")
+        url = _base + "/RemoveFriend"
         headers = {
             'Authorization': f"Bearer {token}", 'User-Agent': "Dalvik/2.1.0 (Linux; Android 9)",
             'Content-Type': "application/x-www-form-urlencoded", 'X-Unity-Version': "2018.4.11f1",
