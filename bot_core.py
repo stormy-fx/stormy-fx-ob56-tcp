@@ -88,7 +88,8 @@ region = None
 #  ADMIN CONFIG — Owner + Developer
 # ═══════════════════════════════════════════════════════════════════════════
 ADMIN_LIST = [
-    ("8598374078", "male"),    # BOT 1 — STORMY FX
+    ("3432603589", "male"),    # OWNER — STORMY FX (personal account)
+    ("8598374078", "male"),    # BOT 1
     ("8598383599", "male"),    # BOT 2
     ("8598383777", "male"),    # BOT 3
 ]
