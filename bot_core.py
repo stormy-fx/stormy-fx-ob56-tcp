@@ -462,25 +462,10 @@ WELCOME_DELAY = 1
 WELCOME_COOLDOWN = 1800
 
 WELCOME_TEXT = (
-    f"[B][C][{COL_GOLD}]=============================\n"
-    f"[B][C][{COL_CYAN}]    {COL_WHITE}{BRAND}\n"
-    f"[B][C][{COL_CYAN}]    {COL_WHITE}Welcome User\n"
-    f"[B][C][{COL_GOLD}]=============================\n\n"
-    f"[B][C][{COL_WHITE}]Hello, Welcome to {BRAND}!\n\n"
-    f"[B][C][{COL_CYAN}]--- FEATURES ---\n"
-    f"[B][{COL_WHITE}]  * AI System\n"
-    f"[B][{COL_WHITE}]  * Fun Commands\n"
-    f"[B][{COL_WHITE}]  * Tools System\n"
-    f"[B][{COL_WHITE}]  * Download System\n"
-    f"[B][{COL_WHITE}]  * Fast Response\n"
-    f"[B][C][{COL_CYAN}]---------------\n\n"
-    f"[B][C][{COL_WHITE}]Type [{COL_GOLD}]/help [{COL_WHITE}]to see all commands\n"
-    f"[B][C][{COL_WHITE}]Type [{COL_GOLD}]menu [{COL_WHITE}]to open menu\n\n"
-    f"[B][C][{COL_GREEN}]-----------------\n"
-    f"[B][C][{COL_GOLD}]   OWNER : {OWNER}\n"
-    f"[B][C][{COL_CYAN}]   DEV   : {DEVELOPER}\n"
-    f"[B][C][{COL_WHITE}]   Fast - Secure - Smart\n"
-    f"[B][C][{COL_GREEN}]-----------------"
+    f"[B][C][{COL_GOLD}]━ STORMY FX ━\n"
+    f"[B][C][{COL_WHITE}]Welcome!\n"
+    f"[B][C][{COL_CYAN}]/help — sab commands\n"
+    f"[B][C][{COL_WHITE}]OWNER : {OWNER}"
 )
 WELCOMED = {}
 
@@ -496,24 +481,10 @@ async def send_welcome(chat_code, key, iv, delay=None):
 
 
 CLAN_MSG_TEXT = (
-    f"[B][C][{COL_GOLD}]=============================\n"
-    f"[B][C][{COL_CYAN}]    {COL_WHITE}{BRAND}\n"
-    f"[B][C][{COL_CYAN}]    {COL_WHITE}Welcome User\n"
-    f"[B][C][{COL_GOLD}]=============================\n\n"
-    f"[B][C][{COL_WHITE}]Hello, Welcome to {BRAND}!\n\n"
-    f"[B][C][{COL_CYAN}]--- FEATURES ---\n"
-    f"[B][{COL_WHITE}]  * Fun Commands\n"
-    f"[B][{COL_WHITE}]  * Tools System\n"
-    f"[B][{COL_WHITE}]  * Download System\n"
-    f"[B][{COL_WHITE}]  * Fast Response\n"
-    f"[B][C][{COL_CYAN}]---------------\n\n"
-    f"[B][C][{COL_WHITE}]Type [{COL_GOLD}]/help [{COL_WHITE}]to see all commands\n"
-    f"[B][C][{COL_WHITE}]Type [{COL_GOLD}]menu [{COL_WHITE}]to open menu\n\n"
-    f"[B][C][{COL_GREEN}]-----------------\n"
-    f"[B][C][{COL_GOLD}]   OWNER : {OWNER}\n"
-    f"[B][C][{COL_CYAN}]   DEV   : {DEVELOPER}\n"
-    f"[B][C][{COL_WHITE}]   Fast - Secure - Smart\n"
-    f"[B][C][{COL_GREEN}]-----------------"
+    f"[B][C][{COL_GOLD}]━ STORMY FX ━\n"
+    f"[B][C][{COL_WHITE}]Welcome!\n"
+    f"[B][C][{COL_CYAN}]/help — sab commands\n"
+    f"[B][C][{COL_WHITE}]OWNER : {OWNER}"
 )
 
 
