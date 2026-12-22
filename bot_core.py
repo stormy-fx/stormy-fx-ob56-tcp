@@ -88,15 +88,17 @@ region = None
 #  ADMIN CONFIG — Owner + Developer
 # ═══════════════════════════════════════════════════════════════════════════
 ADMIN_LIST = [
-    ("2163638507", "male"),    # Owner — STORMY FX
-    ("13424165613", "female"), # Admin 2
-    ("", "male"),              # Admin 3
+    ("8598374078", "male"),    # BOT 1 — STORMY FX
+    ("8598383599", "male"),    # BOT 2
+    ("8598383777", "male"),    # BOT 3
 ]
 ADMIN_UIDS = {u: g for u, g in ADMIN_LIST if u}
-admin_uid = next(iter(ADMIN_UIDS), "2163638507")
+admin_uid = next(iter(ADMIN_UIDS), "8598374078")
 
 
 def is_admin_uid(check_uid):
+    if bot_uid is not None and str(check_uid) == str(bot_uid):
+        return True
     return str(check_uid) in ADMIN_UIDS
 
 
