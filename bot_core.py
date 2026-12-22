@@ -13,7 +13,10 @@ from Crypto.Util.Padding import pad, unpad
 from xC4 import *
 from xP import JoinSq, OpenCh, MsqSq, ExitSq, PrOtO
 from byte import Encrypt_ID, encrypt_api
-from Pb2 import DEcwHisPErMsG_pb2, sQ_pb2
+try:
+    from Pb2 import DEcwHisPErMsG_pb2, sQ_pb2
+except ImportError:
+    import DEcwHisPErMsG_pb2, sQ_pb2
 
 import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)

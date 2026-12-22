@@ -21,7 +21,10 @@ from protobuf_decoder.protobuf_decoder import Parser
 from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad, unpad
 
-from Pb2 import SAMI_LoginResponse, SAMI_PortSchema
+try:
+    from Pb2 import SAMI_LoginResponse, SAMI_PortSchema
+except ImportError:
+    import SAMI_LoginResponse, SAMI_PortSchema
 
 # ═══════════════════════════════════════════════════════════════════════════
 #  BRANDING
