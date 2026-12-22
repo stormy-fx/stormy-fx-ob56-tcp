@@ -1832,10 +1832,14 @@ async def TcPOnLine(ip, port, key, iv, AutHToKen, reconnect_delay=0.5):
                             '1' in packet_json['5']['data'] and '8' in packet_json['5']['data']):
                         owner = packet_json['5']['data']['1']['data']
                         code = packet_json['5']['data']['8']['data']
-                        print(f"[INVITE] from {owner}")
+                        print(f"[INVITE] from {owner} code={code}")
                         join_pkt = await STORMYFXAccepted(owner, code, key, iv, region)
                         if join_pkt and online_writer:
                             await SEndPacKeT(whisper_writer, online_writer, 'OnLine', join_pkt)
+                        join_pkt2 = await JoinSq_original(code, key, iv)
+                        if join_pkt2 and online_writer:
+                            await SEndPacKeT(whisper_writer, online_writer, 'OnLine', join_pkt2)
+                        print(f"[INVITE-ACCEPT] sent for code={code}")
                 except Exception:
                     pass
 
