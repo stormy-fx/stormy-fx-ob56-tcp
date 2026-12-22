@@ -246,7 +246,7 @@ def get_menu_page(page=1, per_page=5):
 # ═══════════════════════════════════════════════════════════════════════════
 def load_spam_targets():
     if os.path.exists(SPAM_TARGETS_FILE):
-        with open(SPAM_TARGETS_FILE, "r") as f:
+        with open(SPAM_TARGETS_FILE, "r", encoding="utf-8-sig") as f:
             return set(json.load(f))
     return set()
 
