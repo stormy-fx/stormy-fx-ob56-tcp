@@ -98,8 +98,9 @@ admin_uid = next(iter(ADMIN_UIDS), "8598374078")
 
 
 def is_admin_uid(check_uid):
-    # STORMY FX: sab commands open (personal UID mile to yahan list check wapas on karna)
-    return True
+    if bot_uid is not None and str(check_uid) == str(bot_uid):
+        return True
+    return str(check_uid) in ADMIN_UIDS
 
 
 def admin_honorific(check_uid):
